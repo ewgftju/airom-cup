@@ -82,6 +82,34 @@
 .summary span { color: rgba(7, 27, 52, 0.5); }
 .summary strong { min-width: 0; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
 
+.mvp {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 24px 0 0;
+  padding: 14px 18px;
+  border-left: 3px solid #f2ad23;
+  background: var(--surface-soft);
+}
+.mvp b { color: var(--teal); font-size: 13px; text-transform: uppercase; }
+.mvp strong { font-family: "Roboto Condensed Variable", Arial, sans-serif; font-size: 23px; }
+.mvp span, .city { color: var(--muted); font-size: 13px; }
+.city, .forfeit { display: block; margin-top: 4px; font-weight: 500; }
+.forfeit { color: var(--muted); font-size: 12px; }
+
+.posters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 28px);
+}
+.posters a { display: block; color: var(--teal); }
+.posters img { width: 100%; height: auto; border: 1px solid var(--line); }
+.posters span { display: block; margin-top: 9px; font-size: 15px; font-weight: 700; }
+@media (max-width: 520px) {
+  .posters { grid-template-columns: 1fr; }
+}
+
 .sectionHeading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 500px); gap: clamp(40px, 8vw, 120px); align-items: end; padding: 74px 0 30px; }
 .sectionHeading > div { display: flex; align-items: baseline; gap: 20px; min-width: 0; }
 .sectionHeading span { flex: 0 0 auto; color: #ff8318; font-size: 12px; font-weight: 900; }

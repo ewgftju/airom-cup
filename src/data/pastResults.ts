@@ -7,6 +7,7 @@ export type LocalizedText = {
 export type ResultStanding = {
   place: number;
   team: string;
+  city?: string;
   points?: number;
   group?: "A" | "B";
   note?: LocalizedText;
@@ -18,6 +19,7 @@ export type ResultGame = {
   scoreA: number;
   scoreB: number;
   stage?: LocalizedText;
+  forfeitedBy?: "teamA" | "teamB";
 };
 
 export type PastResult = {
@@ -29,9 +31,12 @@ export type PastResult = {
   format: "podium" | "groups";
   standings: ResultStanding[];
   games: ResultGame[];
+  mvp?: { name: LocalizedText; team: string };
+  posters?: { src: string; caption: LocalizedText }[];
   dataNote?: LocalizedText;
 };
 
+const roundRobin: LocalizedText = { ru: "Круговой этап", kk: "Айналмалы кезең", en: "Round robin" };
 const groupA: LocalizedText = { ru: "Группа A", kk: "A тобы", en: "Group A" };
 const groupB: LocalizedText = { ru: "Группа B", kk: "B тобы", en: "Group B" };
 const outsideCompetition: LocalizedText = {
@@ -41,6 +46,72 @@ const outsideCompetition: LocalizedText = {
 };
 
 export const pastResults: PastResult[] = [
+  {
+    id: "2026-u2013",
+    collection: "2026",
+    event: { ru: "AIROM CUP 2026", kk: "AIROM CUP 2026", en: "AIROM CUP 2026" },
+    category: {
+      ru: "Юноши 2013 г.р. и младше",
+      kk: "2013 ж.т. және одан кіші ұлдар",
+      en: "Boys born in 2013 and younger",
+    },
+    dates: {
+      ru: "30 октября — 1 ноября 2026",
+      kk: "2026 жылғы 30 қазан — 1 қараша",
+      en: "30 October – 1 November 2026",
+    },
+    format: "podium",
+    standings: [
+      { place: 1, team: "ПБК Астана", city: "Астана", points: 11 },
+      { place: 2, team: "МБУ ДО СШОР № 2", city: "Волгоград", points: 11 },
+      { place: 3, team: "AIROM", city: "Атырау", points: 11 },
+      { place: 4, team: "ДЮСШ № 6", city: "Атырау", points: 8 },
+      { place: 5, team: "Барсы Атырау", city: "Атырау", points: 7 },
+      { place: 6, team: "AIROM 2", city: "Атырау", points: 7 },
+      { place: 7, team: "Актобе", city: "Актобе", points: 7 },
+    ],
+    games: [
+      { stage: roundRobin, teamA: "Барсы Атырау", teamB: "AIROM", scoreA: 24, scoreB: 55 },
+      { stage: roundRobin, teamA: "Барсы Атырау", teamB: "AIROM 2", scoreA: 47, scoreB: 28 },
+      { stage: roundRobin, teamA: "Барсы Атырау", teamB: "ДЮСШ № 6", scoreA: 57, scoreB: 25 },
+      { stage: roundRobin, teamA: "Барсы Атырау", teamB: "МБУ ДО СШОР № 2", scoreA: 46, scoreB: 57 },
+      { stage: roundRobin, teamA: "Барсы Атырау", teamB: "ПБК Астана", scoreA: 23, scoreB: 63 },
+      { stage: roundRobin, teamA: "Барсы Атырау", teamB: "Актобе", scoreA: 0, scoreB: 20, forfeitedBy: "teamA" },
+      { stage: roundRobin, teamA: "AIROM", teamB: "AIROM 2", scoreA: 67, scoreB: 23 },
+      { stage: roundRobin, teamA: "AIROM", teamB: "ДЮСШ № 6", scoreA: 54, scoreB: 14 },
+      { stage: roundRobin, teamA: "AIROM", teamB: "МБУ ДО СШОР № 2", scoreA: 70, scoreB: 64 },
+      { stage: roundRobin, teamA: "AIROM", teamB: "ПБК Астана", scoreA: 48, scoreB: 81 },
+      { stage: roundRobin, teamA: "AIROM", teamB: "Актобе", scoreA: 78, scoreB: 3 },
+      { stage: roundRobin, teamA: "AIROM 2", teamB: "ДЮСШ № 6", scoreA: 36, scoreB: 38 },
+      { stage: roundRobin, teamA: "AIROM 2", teamB: "МБУ ДО СШОР № 2", scoreA: 34, scoreB: 52 },
+      { stage: roundRobin, teamA: "AIROM 2", teamB: "ПБК Астана", scoreA: 31, scoreB: 83 },
+      { stage: roundRobin, teamA: "AIROM 2", teamB: "Актобе", scoreA: 61, scoreB: 3 },
+      { stage: roundRobin, teamA: "ДЮСШ № 6", teamB: "МБУ ДО СШОР № 2", scoreA: 23, scoreB: 77 },
+      { stage: roundRobin, teamA: "ДЮСШ № 6", teamB: "ПБК Астана", scoreA: 33, scoreB: 123 },
+      { stage: roundRobin, teamA: "ДЮСШ № 6", teamB: "Актобе", scoreA: 80, scoreB: 14 },
+      { stage: roundRobin, teamA: "МБУ ДО СШОР № 2", teamB: "ПБК Астана", scoreA: 56, scoreB: 55 },
+      { stage: roundRobin, teamA: "МБУ ДО СШОР № 2", teamB: "Актобе", scoreA: 107, scoreB: 10 },
+      { stage: roundRobin, teamA: "ПБК Астана", teamB: "Актобе", scoreA: 144, scoreB: 6 },
+    ],
+    mvp: {
+      name: { ru: "Матвей Поротиков", kk: "Матвей Поротиков", en: "Matvey Porotikov" },
+      team: "МБУ ДО СШОР № 2",
+    },
+    posters: [
+      {
+        src: "/results/2026-u2013/standings.webp",
+        caption: { ru: "Положение команд", kk: "Командалардың қорытынды орындары", en: "Final standings" },
+      },
+      {
+        src: "/results/2026-u2013/scores.webp",
+        caption: { ru: "Таблица всех матчей", kk: "Барлық матчтың нәтижелері", en: "Match results matrix" },
+      },
+      {
+        src: "/results/2026-u2013/mvp.webp",
+        caption: { ru: "Награждение MVP", kk: "MVP ойыншысын марапаттау", en: "MVP award presentation" },
+      },
+    ],
+  },
   {
     id: "2026-u2008",
     collection: "2026",

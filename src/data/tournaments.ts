@@ -14,6 +14,7 @@ export type Tournament = {
 
   dates: string;
   regulationsPath?: string;
+  resultId?: string;
 
   year: string;
 
@@ -41,16 +42,17 @@ export const tournaments: Tournament[] = [
     eligibleBirthYears: ["2013", "2014"],
 
     dates: "30 ОКТЯБРЯ — 1 НОЯБРЯ",
+    resultId: "2026-u2013",
 
     year: "2026",
 
-    status: "ИГРОВЫЕ ДНИ",
+    status: "ЗАВЕРШЁН",
 
     location: "АТЫРАУ · КАЗАХСТАН",
 
     badge: "30 ОКТ — 1 НОЯ · 2026",
 
-    isActive: true,
+    isActive: false,
   },
 
   {

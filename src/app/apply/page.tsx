@@ -11,11 +11,11 @@ export default async function ApplyPage({ searchParams }: ApplyPageProps) {
   const mode = Array.isArray(params.mode) ? params.mode[0] : params.mode;
   const tournamentId = Array.isArray(params.id) ? params.id[0] : params.id;
   const selectedTournament = mode === "tournament"
-    ? tournaments.find((tournament) => tournament.id === tournamentId && tournament.isActive)
+    ? tournaments.find((tournament) => tournament.id === tournamentId)
     : undefined;
 
-  if (mode === "tournament" && !selectedTournament) {
-    redirect("/#calendar");
+  if (mode === "tournament" && !selectedTournament?.isActive) {
+    redirect(selectedTournament?.resultId ? `/results/${selectedTournament.resultId}` : "/#calendar");
   }
 
   return <ApplyPageContent selectedTournament={selectedTournament} />;

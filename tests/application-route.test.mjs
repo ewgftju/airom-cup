@@ -16,11 +16,11 @@ function loadTypeScript(path, imports = {}) {
 
 const validation = loadTypeScript("../src/lib/applicationValidation.ts");
 const calendar = loadTypeScript("../src/data/tournaments.ts");
-const firstEvent = calendar.tournaments[0];
+const activeEvent = calendar.tournaments.find((event) => event.isActive);
 function input() {
   return {
-    mode: "tournament", tournament: { id: firstEvent.id, title: "Client supplied title" },
-    team: { name: "Test", country: "Kazakhstan", city: "Atyrau", gender: "boys", birthYear: "2013" },
+    mode: "tournament", tournament: { id: activeEvent.id, title: "Client supplied title" },
+    team: { name: "Test", country: "Kazakhstan", city: "Atyrau", gender: "boys", birthYear: activeEvent.eligibleBirthYears[0] },
     preferredTiming: null, contact: { name: "Test coach", phone: "+7 700 000 0000", email: "TEST@example.com", comment: "" },
     consentAccepted: true,
   };
@@ -51,9 +51,17 @@ test("saves the canonical tournament and normalized email", async () => {
   const api = endpoint();
   assert.equal((await api.send(JSON.stringify(input()))).status, 201);
   assert.equal(api.records.length, 1);
-  assert.equal(api.records[0].tournament_title, firstEvent.title);
-  assert.equal(api.records[0].tournament_id, firstEvent.id);
+  assert.equal(api.records[0].tournament_title, activeEvent.title);
+  assert.equal(api.records[0].tournament_id, activeEvent.id);
   assert.equal(api.records[0].email, "test@example.com");
+});
+test("the completed October cup no longer accepts applications", async () => {
+  const api = endpoint();
+  const body = input();
+  body.tournament.id = "airom-cup-2013-2014-oct-2026";
+  body.team.birthYear = "2013";
+  assert.equal((await api.send(JSON.stringify(body))).status, 400);
+  assert.equal(api.records.length, 0);
 });
 test("out-of-category birth years do not reach the database", async () => {
   const api = endpoint(); const body = input(); body.team.birthYear = "2016";

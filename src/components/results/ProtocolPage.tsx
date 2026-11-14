@@ -25,6 +25,9 @@ const protocolCopy: Record<Language, {
   organizer: string;
   organizerValue: string;
   participants: string;
+  mvp: string;
+  forfeit: string;
+  posters: string;
   games: string;
   gamesDescription: string;
   finalTable: string;
@@ -58,6 +61,9 @@ const protocolCopy: Record<Language, {
     organizer: "ОРГАНИЗАТОР",
     organizerValue: "AIROM JUNIOR SPORT ACADEMY",
     participants: "УЧАСТНИКОВ",
+    mvp: "MVP турнира",
+    forfeit: "Техническое поражение",
+    posters: "Карточки турнира",
     games: "ВСЕ ИГРЫ ТУРНИРА",
     gamesDescription: "Полный перечень матчей и зафиксированный итоговый счёт.",
     finalTable: "ИТОГОВАЯ ТАБЛИЦА",
@@ -91,6 +97,9 @@ const protocolCopy: Record<Language, {
     organizer: "ҰЙЫМДАСТЫРУШЫ",
     organizerValue: "AIROM JUNIOR SPORT ACADEMY",
     participants: "ҚАТЫСУШЫ",
+    mvp: "Турнирдің MVP ойыншысы",
+    forfeit: "Техникалық жеңіліс",
+    posters: "Турнир карточкалары",
     games: "ТУРНИРДІҢ БАРЛЫҚ ОЙЫНДАРЫ",
     gamesDescription: "Матчтардың толық тізімі және тіркелген қорытынды есеп.",
     finalTable: "ҚОРЫТЫНДЫ КЕСТЕ",
@@ -124,6 +133,9 @@ const protocolCopy: Record<Language, {
     organizer: "ORGANIZER",
     organizerValue: "AIROM JUNIOR SPORT ACADEMY",
     participants: "TEAMS",
+    mvp: "Tournament MVP",
+    forfeit: "Lost by forfeit",
+    posters: "Tournament posters",
     games: "ALL TOURNAMENT GAMES",
     gamesDescription: "Every recorded fixture and its official final score.",
     finalTable: "FINAL STANDINGS",
@@ -197,6 +209,14 @@ export default function ProtocolPage({ result }: { result: PastResult }) {
           <div><span>{copy.organizer}</span><strong>{copy.organizerValue}</strong></div>
         </div>
 
+        {result.mvp && (
+          <p className={styles.mvp}>
+            <b>{copy.mvp}</b>
+            <strong>{result.mvp.name[language]}</strong>
+            <span>{result.mvp.team}</span>
+          </p>
+        )}
+
         <div className={styles.sectionHeading}>
           <div><span>01</span><h2>{copy.games}</h2></div>
           <p>{copy.gamesDescription}</p>
@@ -215,11 +235,17 @@ export default function ProtocolPage({ result }: { result: PastResult }) {
               <div className={styles.gameRow} role="row" key={`${game.teamA}-${game.teamB}-${index}`}>
                 <span className={styles.gameNumber} role="cell">{String(index + 1).padStart(2, "0")}</span>
                 <span className={styles.gameStage} role="cell">{game.stage?.[language] ?? "—"}</span>
-                <strong className={styles.teamA} role="cell">{game.teamA}</strong>
+                <strong className={styles.teamA} role="cell">
+                  {game.teamA}
+                  {game.forfeitedBy === "teamA" && <small className={styles.forfeit}>{copy.forfeit}</small>}
+                </strong>
                 <b className={styles.gameScore} role="cell">
                   <i>{game.scoreA}</i><em>:</em><i>{game.scoreB}</i>
                 </b>
-                <strong className={styles.teamB} role="cell">{game.teamB}</strong>
+                <strong className={styles.teamB} role="cell">
+                  {game.teamB}
+                  {game.forfeitedBy === "teamB" && <small className={styles.forfeit}>{copy.forfeit}</small>}
+                </strong>
               </div>
             ))}
           </div>
@@ -247,12 +273,31 @@ export default function ProtocolPage({ result }: { result: PastResult }) {
             <div className={styles.standingRow} role="row" key={`${standing.group ?? "all"}-${standing.place}-${standing.team}`}>
               <strong className={styles.position} role="cell">{standing.place}</strong>
               <span className={styles.group} role="cell">{standing.group ? `${copy.group} ${standing.group}` : "—"}</span>
-              <strong className={styles.standingTeam} role="cell">{standing.team}</strong>
+              <strong className={styles.standingTeam} role="cell">
+                {standing.team}
+                {standing.city && <small className={styles.city}>{standing.city}</small>}
+              </strong>
               <b className={styles.points} role="cell">{standing.points ?? "—"}</b>
               <span className={styles.note} role="cell">{standing.note?.[language] ?? "—"}</span>
             </div>
           ))}
         </div>
+        {result.posters && (
+          <section>
+            <div className={styles.sectionHeading}>
+              <div><span>03</span><h2>{copy.posters}</h2></div>
+            </div>
+            <div className={styles.posters}>
+              {result.posters.map((poster) => (
+                <a href={poster.src} key={poster.src}>
+                  <Image src={poster.src} alt="" width={1080} height={1350}
+                    sizes="(max-width: 520px) 85vw, (max-width: 1500px) 30vw, 445px" />
+                  <span>{poster.caption[language]}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
       </section>
 
       <footer className={styles.footer}>
